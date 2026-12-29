@@ -1,0 +1,11 @@
+{
+  "files.associations": {
+    "*.art": "markdown",
+    "*.tart": "markdown"
+  },
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "always",
+    "source.fixAll.eslint": "never"
+  }
+}

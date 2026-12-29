@@ -1,0 +1,35 @@
+# Module
+
+## Package: Art MD Website
+
+**Purpose:** Demo Art MD features and host documentation.
+
+**Description:** Static website application built with Astro, hosted on AWS S3 with CloudFront CDN.
+
+**Owner:** Project: Artificials Web
+
+**Repository:** Repository: Artificials Web
+
+**Path:** `$ARTIFICIALS_WEB/apps/art-md-web`
+
+**Canonical Name:** `apps-art-md-web`
+
+**Published:** `false`
+
+**Private:** `true`
+
+**Keywords:**
+
+- web-app
+- demo
+- art
+- markdown
+- agent-workflows
+- delegation
+- agent-instructions
+
+**Dependency Set:**
+
+- Dependency Set: SolidJS App
+- Dependency Set: Astro App
+- Dependency Set: Purrtrait Presentation Core

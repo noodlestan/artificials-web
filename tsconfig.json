@@ -1,0 +1,5 @@
+{
+  "extends": "@noodlestan/tsconfig/monorepo/tsconfig.json",
+  "include": ["apps/"],
+  "exclude": ["**/node_modules/", "**/dist/", "**/coverage/"]
+}

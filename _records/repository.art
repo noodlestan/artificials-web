@@ -1,0 +1,40 @@
+# Module
+
+## Repository: Artificials Web
+
+**Purpose:** Host the Artificials websites source code and content.
+
+**Description:** Monorepo containing source code of Artificials websites, typically built with Astro.
+
+**Owner:** Project: Artificials Web
+
+**Author:** Noodlestan Collective
+
+**Remote:** `git@github.com:noodlestan/artificials-web.git`
+
+**Canonical:** `noodlestan/artificials-web`
+
+**Consumers:** TBD
+
+**Private:** `false`
+
+**Workspaces:** `apps/**`
+
+**Language:** TypeScript
+
+**Engines:**
+
+- Node: `>= 22`
+
+**PackageManager:** `npm@10.2.3`
+
+**PackageFile:** package.json
+
+**Dependency Set:**
+
+- Dependency Set: Root Tools
+- Dependency Set: Root TS
+- Dependency Set: Root Lint
+- Dependency Set: Root Vite
+
+**License:** License: Noodlestan 2026 MIT

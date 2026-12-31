@@ -31,11 +31,6 @@ export function moduleHref(packageName: string, moduleName: string): string {
 	return `${packageHref(packageName)}/${segment(moduleName)}`;
 }
 
-export function entityHref(
-	packageName: string,
-	moduleName: string,
-	type: string,
-	entityName: string,
-): string {
-	return `${moduleHref(packageName, moduleName)}/${segment(type)}/${segment(entityName)}`;
+export function entityHref(packageName: string, entityName: string, symbol?: string): string {
+	return `${moduleHref(packageName, entityName)}${symbol ? `#${segment(symbol)}` : ''}`;
 }

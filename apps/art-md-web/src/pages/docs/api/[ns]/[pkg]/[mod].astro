@@ -18,28 +18,47 @@ import {
 import { createDocsResolveLink } from '../../../../../lib/meta';
 import { entityHref, moduleHref, packageHref, packageParts } from '../../../../../lib/routes';
 
-interface Props {
-	entry: CollectionEntry<'entities'>;
-	subEntities: { href: string; label: string }[];
+type PartData = {
+	functions: string[];
+	symbols: {
+		imported?: Record<string, unknown>;
+		declared: Record<string, unknown>;
+	};
+};
+
+interface ConstructPart {
+	kind: string;
+	label: string;
 	functions: FunctionDeclaration[];
 	types: TypeDeclaration[];
 }
 
+interface Props {
+	entry: CollectionEntry<'entities'>;
+	kind: string;
+	subEntities: { href: string; label: string }[];
+	functions: FunctionDeclaration[];
+	types: TypeDeclaration[];
+	parts: ConstructPart[];
+}
+
 export async function getStaticPaths() {
-	const modules = await getCollection('entities', entry => entry.data.type === 'module');
+	const PART_ORDER = [
+		{ kind: 'factory', label: 'Factory' },
+		{ kind: 'parser', label: 'Parser' },
+		{ kind: 'serializer', label: 'Serializer' },
+	] as const;
+
+	const pages = await getCollection(
+		'entities',
+		entry => entry.data.type === 'module' || entry.data.type === 'construct',
+	);
 	const all = await getCollection('entities');
 
-	return modules.map(entry => {
+	return pages.map(entry => {
 		const { namespace, name } = packageParts(entry.data.package);
 		const mod = entry.data.name;
-
-		// v1 modules declare no sub-entities; this stays empty until other entity types exist.
-		const subEntities = all
-			.filter(candidate => candidate.data.module === mod && candidate.data.type !== 'module')
-			.map(candidate => ({
-				href: entityHref(entry.data.package, mod, candidate.data.type, candidate.data.name),
-				label: `${candidate.data.type}: ${candidate.data.name}`,
-			}));
+		const kind = entry.data.type;
 
 		// The canonical helpers filter on `kind`, so functions never leak into
 		// the types list. The cast bridges the zod-validated entry data onto the
@@ -48,14 +67,47 @@ export async function getStaticPaths() {
 		const functions = getEntityFunctions(entity, entity.functions) as FunctionDeclaration[];
 		const types = getEntityTypes(entity) as TypeDeclaration[];
 
+		const subEntities =
+			kind === 'module'
+				? all
+						.filter(candidate => candidate.data.module === mod && candidate.data.type !== 'module')
+						.map(candidate => ({
+							href: entityHref(entry.data.package, candidate.data.name),
+							label: `${candidate.data.type}: ${candidate.data.name}`,
+						}))
+				: [];
+
+		const partData = (entry.data as { parts?: Record<string, PartData> }).parts ?? {};
+		const parts: ConstructPart[] =
+			kind === 'construct'
+				? PART_ORDER.flatMap(({ kind: partKind, label }) => {
+						const part = partData[partKind];
+						if (!part) {
+							return [];
+						}
+						const partEntity = {
+							functions: part.functions,
+							symbols: part.symbols,
+						} as unknown as PurrfilesEntityData;
+						return [
+							{
+								kind: partKind,
+								label,
+								functions: getEntityFunctions(partEntity, part.functions) as FunctionDeclaration[],
+								types: getEntityTypes(partEntity) as TypeDeclaration[],
+							},
+						];
+					})
+				: [];
+
 		return {
 			params: { ns: namespace, pkg: name, mod },
-			props: { entry, subEntities, functions, types },
+			props: { entry, kind, subEntities, functions, types, parts },
 		};
 	});
 }
 
-const { entry, subEntities, functions, types } = Astro.props;
+const { entry, kind, subEntities, functions, types, parts } = Astro.props;
 const { package: pkg, name: mod, description } = entry.data;
 
 // The `entities` schema is a loose object, so `tags` is carried but untyped.
@@ -67,7 +119,7 @@ const resolveLink = createDocsResolveLink(
 
 const content = {
 	title: mod,
-	description: description ?? `Module ${mod} of ${pkg}.`,
+	description: description ?? `${kind} ${mod} of ${pkg}.`,
 };
 ---
 
@@ -82,7 +134,19 @@ const content = {
 	/>
 	<h1>{mod}</h1>
 	<EntitySummary jsdoc={{ description, tags }} resolveLink={resolveLink} />
-	<EntitiesSection entities={subEntities} />
-	<FunctionsSection functions={functions} resolveLink={resolveLink} />
-	<TypesSection types={types} resolveLink={resolveLink} />
+	{kind === 'construct' ? (
+		parts.map(part => (
+			<>
+				<h2 id={part.kind}>{part.label}</h2>
+				<FunctionsSection functions={part.functions} resolveLink={resolveLink} />
+				<TypesSection types={part.types} resolveLink={resolveLink} />
+			</>
+		))
+	) : (
+		<>
+			<EntitiesSection entities={subEntities} />
+			<FunctionsSection functions={functions} resolveLink={resolveLink} />
+			<TypesSection types={types} resolveLink={resolveLink} />
+		</>
+	)}
 </PageLayout>

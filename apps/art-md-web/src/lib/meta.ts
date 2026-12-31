@@ -10,14 +10,11 @@ export type DocsResolveLink = (target: string) => { text: string; href: string }
  *
  * The meta service resolves a target expression to an entity; `makeEntityHref`
  * maps that entity onto the docs route so links become `/docs/api/...` anchors.
- * Symbols get no fragment anchor in v1; the display name still shows the symbol.
+ * Symbols anchor onto their owning entity's page as `#symbol` fragments.
  */
 export function createDocsResolveLink(entities: PurrfilesEntityData[]): DocsResolveLink {
 	const meta = createMetaService(entities, {
-		makeEntityHref: (entity, symbol) =>
-			`${entityHref(entity.package, entity.module ?? entity.name, entity.type, entity.name)}${
-				symbol ? `#${symbol}` : ''
-			}`,
+		makeEntityHref: (entity, symbol) => entityHref(entity.package, entity.name, symbol),
 	});
 
 	return target => {

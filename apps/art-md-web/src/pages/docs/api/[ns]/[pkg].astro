@@ -37,6 +37,18 @@ const content = {
 		pkg={pkg}
 	/>
 	<h1>{pkg}</h1>
+	{entry.data.constructNames.length > 0 && (
+		<section>
+			<h2>Constructs</h2>
+			<ul>
+				{entry.data.constructNames.map(name => (
+					<li>
+						<a href={moduleHref(pkg, name)}>{name}</a>
+					</li>
+				))}
+			</ul>
+		</section>
+	)}
 	<section>
 		<h2>Modules</h2>
 		<ul>

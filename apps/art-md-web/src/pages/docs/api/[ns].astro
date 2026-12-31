@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+
+import PageLayout from '../../../layouts/PageLayout.astro';
+import { packageHref, packageParts } from '../../../lib/routes';
+
+export async function getStaticPaths() {
+	const packages = await getCollection('packages');
+	const byNamespace = new Map<string, string[]>();
+
+	for (const entry of packages) {
+		const { namespace } = packageParts(entry.data.package);
+		byNamespace.set(namespace, [...(byNamespace.get(namespace) ?? []), entry.data.package]);
+	}
+
+	return [...byNamespace.entries()].map(([ns, pkgs]) => ({
+		params: { ns },
+		props: { packages: pkgs },
+	}));
+}
+
+const { ns } = Astro.params;
+const { packages } = Astro.props;
+
+const content = {
+	title: `@${ns}`,
+	description: `Packages published under the @${ns} scope.`,
+};
+---
+
+<PageLayout content={content}>
+	<h1>@{ns}</h1>
+	<section>
+		<h2>Packages</h2>
+		<ul>
+			{packages.map(pkg => (
+				<li>
+					<a href={packageHref(pkg)}>{pkg}</a>
+				</li>
+			))}
+		</ul>
+	</section>
+</PageLayout>

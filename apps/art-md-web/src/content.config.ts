@@ -50,6 +50,18 @@ const entities = defineCollection({
 			imported: z.record(z.string(), z.unknown()).optional(),
 			declared: z.record(z.string(), z.unknown()),
 		}),
+		parts: z
+			.record(
+				z.string(),
+				z.looseObject({
+					functions: z.array(z.string()),
+					symbols: z.looseObject({
+						imported: z.record(z.string(), z.unknown()).optional(),
+						declared: z.record(z.string(), z.unknown()),
+					}),
+				}),
+			)
+			.optional(),
 	}),
 });
 
@@ -62,12 +74,14 @@ const packages = defineCollection({
 			id: pkg,
 			package: pkg,
 			moduleNames: meta.getPackageModuleNames(pkg),
+			constructNames: meta.getPackageConstructNames(pkg),
 			entityCount: all.filter(entity => entity.package === pkg).length,
 		}));
 	},
 	schema: z.object({
 		package: z.string(),
 		moduleNames: z.array(z.string()),
+		constructNames: z.array(z.string()),
 		entityCount: z.number().int().nonnegative(),
 	}),
 });

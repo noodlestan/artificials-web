@@ -42,7 +42,7 @@
     "@astrojs/solid-js": "7.1.1",
     "@noodlestan/astro-components": "0.1.2",
     "@noodlestan/astro-docs": "0.0.1",
-    "@noodlestan/purrfiles-entities": "0.0.1",
+    "@noodlestan/purrfiles-entities": "0.0.2",
     "@purrception/lang-ts": "0.1.1",
     "@purrtrait/astro-components": "0.0.1",
     "@purrtrait/code-renderer": "0.0.11",

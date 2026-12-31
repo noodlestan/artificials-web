@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+
+import EntityPage from '../../../../../../components/docs/EntityPage.astro';
+import { getEntityPagePaths } from '../../../../../../lib/entityPages';
+
+// Depth-2 qualified names only (`parser/context` -> parent `parser`, mod
+// `context`). Fixed-depth routes, no rest parameter, so nested routes can
+// still be added under this branch later.
+export async function getStaticPaths() {
+	const pages = await getCollection(
+		'entities',
+		entry => entry.data.type === 'module' || entry.data.type === 'construct',
+	);
+	const all = await getCollection('entities');
+
+	return getEntityPagePaths(pages, all)
+		.filter(page => page.depth === 2)
+		.map(page => ({
+			params: {
+				ns: page.namespace,
+				pkg: page.pkgName,
+				parent: page.segments[0],
+				mod: page.segments[1],
+			},
+			props: page.props,
+		}));
+}
+---
+
+<EntityPage {...Astro.props} />

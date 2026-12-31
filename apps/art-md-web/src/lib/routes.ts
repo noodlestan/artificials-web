@@ -28,7 +28,10 @@ export function packageHref(packageName: string): string {
 }
 
 export function moduleHref(packageName: string, moduleName: string): string {
-	return `${packageHref(packageName)}/${segment(moduleName)}`;
+	// Qualified module names (`parser/context`) map to nested path segments,
+	// each encoded separately; depth-1 names are unchanged.
+	const path = moduleName.split('/').filter(Boolean).map(segment).join('/');
+	return `${packageHref(packageName)}/${path}`;
 }
 
 export function entityHref(packageName: string, entityName: string, symbol?: string): string {

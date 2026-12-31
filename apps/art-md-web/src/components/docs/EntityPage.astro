@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import type { PurrfilesEntityData } from '@noodlestan/purrfiles-entities';
+
+import PageLayout from '../../layouts/PageLayout.astro';
+import {
+	DocsBreadcrumbs,
+	EntitiesSection,
+	EntitySummary,
+	FunctionsSection,
+	TypesSection,
+} from '@noodlestan/astro-docs';
+import { createDocsResolveLink } from '../../lib/meta';
+import { moduleHref, packageHref } from '../../lib/routes';
+import type { EntityPageProps } from '../../lib/entityPages';
+
+type Props = EntityPageProps;
+
+const { entry, kind, subEntities, functions, types, parts } = Astro.props;
+const { package: pkg, name: mod, description } = entry.data;
+
+// The `entities` schema is a loose object, so `tags` is carried but untyped.
+const tags = (entry.data as { tags?: Record<string, string | string[]> }).tags ?? {};
+const all = await getCollection('entities');
+const resolveLink = createDocsResolveLink(
+	all.map(candidate => candidate.data as unknown as PurrfilesEntityData),
+);
+
+const content = {
+	title: mod,
+	description: description ?? `${kind} ${mod} of ${pkg}.`,
+};
+---
+
+<PageLayout content={content}>
+	<DocsBreadcrumbs
+		docsRoot="/docs"
+		apiRoot="/docs/api"
+		packageHref={packageHref}
+		moduleHref={moduleHref}
+		pkg={pkg}
+		mod={mod}
+	/>
+	<h1>{mod}</h1>
+	<EntitySummary jsdoc={{ description, tags }} resolveLink={resolveLink} />
+	{kind === 'construct' ? (
+		parts.map(part => (
+			<>
+				<h2 id={part.kind}>{part.label}</h2>
+				<FunctionsSection functions={part.functions} resolveLink={resolveLink} />
+				<TypesSection types={part.types} resolveLink={resolveLink} />
+			</>
+		))
+	) : (
+		<>
+			<EntitiesSection entities={subEntities} />
+			<FunctionsSection functions={functions} resolveLink={resolveLink} />
+			<TypesSection types={types} resolveLink={resolveLink} />
+		</>
+	)}
+</PageLayout>

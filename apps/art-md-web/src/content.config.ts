@@ -13,10 +13,10 @@ type MetaFile = { entities: PurrfilesEntityData[] };
 /**
  * Reads the merged meta and keeps the first entity per `package/type/name`.
  *
- * `@art-md/primitives` ships two `module` entities named `context`
- * (`src/parser/context` and `src/serializer/context`); the meta index keys
- * modules by name and rejects duplicates, so the first match wins — the
- * extractor follow-up recorded in the plan owns the upstream fix.
+ * Duplicate keys should not occur now that the extractor names nested modules
+ * by qualified path (`parser/context` vs `serializer/context`); any future
+ * collision is reported loudly at build time instead of silently dropping a
+ * documented entity.
  */
 const readMeta = (): MetaFile => {
 	const { entities } = JSON.parse(readFileSync(metaFile, 'utf8')) as MetaFile;
@@ -25,7 +25,10 @@ const readMeta = (): MetaFile => {
 	return {
 		entities: entities.filter(entity => {
 			const key = `${entity.package}/${entity.type}/${entity.name}`;
-			if (seen.has(key)) return false;
+			if (seen.has(key)) {
+				console.warn(`readMeta: dropping duplicate entity ${key} (first match kept)`);
+				return false;
+			}
 			seen.add(key);
 			return true;
 		}),

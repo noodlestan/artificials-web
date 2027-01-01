@@ -19,7 +19,7 @@ scripts/              — `fetch-meta.mjs` — downloads the pinned `dist/meta.j
 src/
 - assets/             — Importable assets.
 - components/
-  - docs/             — Docs sections: `DocsBreadcrumbs`, `EntitiesSection`, `EntitySummary`, `FunctionsSection`, `TypesSection`.
+  - docs/             — Docs sections: `ConstantsSection`, `DocsBreadcrumbs`, `EntitiesSection`, `EntitySummary`, `FunctionsSection`, `TypesSection`.
   - demos/, pages/, site/
 - content.config.ts   — Collection fed by the fetched `data/meta.json` cache.
 - lib/                — `routes.ts` route helpers; `meta.ts` `{@link …}` resolver.
@@ -46,7 +46,8 @@ Purrtrait stack. Every dependency below is an exact npm pin — no `file:` links
 | `shiki`                          | `4.5.0`  | Build-time syntax highlighting.                                                                                                                 |
 | `marked`                         | `18.1.2` | Descriptions render as markdown.                                                                                                                |
 
-- `EntitySummary.astro`, `FunctionsSection.astro`, and `TypesSection.astro` import
+- `EntitySummary.astro`, `FunctionsSection.astro`, `TypesSection.astro`, and `ConstantsSection.astro`
+  are rendered from `@noodlestan/astro-docs` and import
   `@purrtrait/astro-components/components/CodeBlock.astro` and `.../JsDocBlock.astro`
   directly; JSDoc rendering is never reimplemented locally.
 - `src/lib/signature.ts` is deleted — there is no local signature helper. Typed symbol

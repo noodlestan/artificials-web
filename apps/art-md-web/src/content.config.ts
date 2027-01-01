@@ -49,6 +49,7 @@ const entities = defineCollection({
 		path: z.string(),
 		description: z.string().optional(),
 		functions: z.array(z.string()).optional(),
+		constants: z.array(z.string()).optional(),
 		symbols: z.looseObject({
 			imported: z.record(z.string(), z.unknown()).optional(),
 			declared: z.record(z.string(), z.unknown()),

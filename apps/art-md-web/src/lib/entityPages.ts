@@ -1,6 +1,11 @@
 import type { CollectionEntry } from 'astro:content';
-import type { FunctionDeclaration, TypeDeclaration } from '@purrception/lang-ts';
+import type {
+	ConstantDeclaration,
+	FunctionDeclaration,
+	TypeDeclaration,
+} from '@purrception/lang-ts';
 import {
+	getEntityConstants,
 	getEntityFunctions,
 	getEntityTypes,
 	type PurrfilesEntityData,
@@ -21,6 +26,7 @@ export interface ConstructPart {
 	label: string;
 	functions: FunctionDeclaration[];
 	types: TypeDeclaration[];
+	constants: ConstantDeclaration[];
 }
 
 export interface EntityPageProps {
@@ -29,6 +35,7 @@ export interface EntityPageProps {
 	subEntities: { href: string; label: string }[];
 	functions: FunctionDeclaration[];
 	types: TypeDeclaration[];
+	constants: ConstantDeclaration[];
 	parts: ConstructPart[];
 }
 
@@ -78,6 +85,7 @@ export function getEntityPagePaths(
 		const entity = entry.data as unknown as PurrfilesEntityData;
 		const functions = getEntityFunctions(entity, entity.functions) as FunctionDeclaration[];
 		const types = getEntityTypes(entity) as TypeDeclaration[];
+		const constants = getEntityConstants(entity) as ConstantDeclaration[];
 
 		const subEntities =
 			kind === 'module'
@@ -107,6 +115,7 @@ export function getEntityPagePaths(
 								label,
 								functions: getEntityFunctions(partEntity, part.functions) as FunctionDeclaration[],
 								types: getEntityTypes(partEntity) as TypeDeclaration[],
+								constants: getEntityConstants(partEntity) as ConstantDeclaration[],
 							},
 						];
 					})
@@ -117,7 +126,7 @@ export function getEntityPagePaths(
 			segments,
 			namespace,
 			pkgName,
-			props: { entry, kind, subEntities, functions, types, parts },
+			props: { entry, kind, subEntities, functions, types, constants, parts },
 		};
 	});
 }

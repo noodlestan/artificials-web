@@ -4,6 +4,7 @@ import type { PurrfilesEntityData } from '@noodlestan/purrfiles-entities';
 
 import PageLayout from '../../layouts/PageLayout.astro';
 import {
+	ConstantsSection,
 	DocsBreadcrumbs,
 	EntitiesSection,
 	EntitySummary,
@@ -16,7 +17,7 @@ import type { EntityPageProps } from '../../lib/entityPages';
 
 type Props = EntityPageProps;
 
-const { entry, kind, subEntities, functions, types, parts } = Astro.props;
+const { entry, kind, subEntities, functions, types, constants, parts } = Astro.props;
 const { package: pkg, name: mod, description } = entry.data;
 
 // The `entities` schema is a loose object, so `tags` is carried but untyped.
@@ -49,6 +50,7 @@ const content = {
 				<h2 id={part.kind}>{part.label}</h2>
 				<FunctionsSection functions={part.functions} resolveLink={resolveLink} />
 				<TypesSection types={part.types} resolveLink={resolveLink} />
+				<ConstantsSection constants={part.constants} resolveLink={resolveLink} />
 			</>
 		))
 	) : (
@@ -56,6 +58,7 @@ const content = {
 			<EntitiesSection entities={subEntities} />
 			<FunctionsSection functions={functions} resolveLink={resolveLink} />
 			<TypesSection types={types} resolveLink={resolveLink} />
+			<ConstantsSection constants={constants} resolveLink={resolveLink} />
 		</>
 	)}
 </PageLayout>

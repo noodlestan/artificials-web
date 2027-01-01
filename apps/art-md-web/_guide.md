@@ -34,16 +34,17 @@ The API reference under `/docs/api` (`DOCS_ROOT` in `src/lib/routes.ts`) renders
 Purrtrait stack. Every dependency below is an exact npm pin — no `file:` links remain in
 `package.json`:
 
-| Dependency                       | Version  | Role                                                                                          |
-| -------------------------------- | -------- | --------------------------------------------------------------------------------------------- |
-| `@purrtrait/astro-components`    | `0.0.1`  | `CodeBlock.astro` (highlighted declaration code) and `JsDocBlock.astro` (descriptions).       |
-| `@purrtrait/code-renderer`       | `0.0.11` | Declaration serialization behind `CodeBlock.astro`.                                           |
-| `@purrtrait/jsdoc-renderer`      | `0.0.2`  | JSDoc descriptions, tags, params, and returns behind `JsDocBlock.astro`.                      |
-| `@purrtrait/lang-ts`             | `0.0.12` | TypeScript layout and language id for the renderers.                                          |
-| `@noodlestan/purrfiles-entities` | `0.0.1`  | Entity types, `createMetaService`, and the canonical `getEntityTypes` / `getEntityFunctions`. |
-| `@purrception/lang-ts`           | `0.1.1`  | Declaration and JSDoc node types (raw TypeScript).                                            |
-| `shiki`                          | `4.5.0`  | Build-time syntax highlighting.                                                               |
-| `marked`                         | `18.1.2` | Descriptions render as markdown.                                                              |
+| Dependency                       | Version  | Role                                                                                                                                            |
+| -------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@noodlestan/astro-docs`         | `0.0.2`  | Shared docs section components (`DocsBreadcrumbs`, `EntitiesSection`, `EntitySummary`, `FunctionsSection`, `TypesSection`, `ConstantsSection`). |
+| `@purrtrait/astro-components`    | `0.0.2`  | `CodeBlock.astro` (highlighted declaration code) and `JsDocBlock.astro` (descriptions).                                                         |
+| `@purrtrait/code-renderer`       | `0.0.11` | Declaration serialization behind `CodeBlock.astro`.                                                                                             |
+| `@purrtrait/jsdoc-renderer`      | `0.0.2`  | JSDoc descriptions, tags, params, and returns behind `JsDocBlock.astro`.                                                                        |
+| `@purrtrait/lang-ts`             | `0.0.13` | TypeScript layout and language id for the renderers.                                                                                            |
+| `@noodlestan/purrfiles-entities` | `0.0.3`  | Entity types, `createMetaService`, and the canonical `getEntityTypes` / `getEntityFunctions`.                                                   |
+| `@purrception/lang-ts`           | `0.2.0`  | Declaration and JSDoc node types (raw TypeScript).                                                                                              |
+| `shiki`                          | `4.5.0`  | Build-time syntax highlighting.                                                                                                                 |
+| `marked`                         | `18.1.2` | Descriptions render as markdown.                                                                                                                |
 
 - `EntitySummary.astro`, `FunctionsSection.astro`, and `TypesSection.astro` import
   `@purrtrait/astro-components/components/CodeBlock.astro` and `.../JsDocBlock.astro`

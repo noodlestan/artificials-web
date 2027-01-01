@@ -1,8 +1,15 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { ConstantDeclaration } from '@purrception/lang-ts';
 
 import PageLayout from '../../../../layouts/PageLayout.astro';
-import { DocsBreadcrumbs } from '@noodlestan/astro-docs';
+import { ConstantsSection, DocsBreadcrumbs } from '@noodlestan/astro-docs';
+import {
+	createMetaService,
+	getEntityConstants,
+	type PurrfilesEntityData,
+} from '@noodlestan/purrfiles-entities';
+import { createDocsResolveLink } from '../../../../lib/meta';
 import { moduleHref, packageHref, packageParts } from '../../../../lib/routes';
 
 interface Props {
@@ -21,6 +28,16 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { package: pkg } = entry.data;
+
+const all = await getCollection('entities');
+const entities = all.map(candidate => candidate.data as unknown as PurrfilesEntityData);
+const meta = createMetaService(entities);
+const hasConstants = meta.packageHasConstants(pkg);
+const constantsEntity = hasConstants ? meta.getPackageConstantsMaybe(pkg) : undefined;
+const constants = (
+	constantsEntity ? getEntityConstants(constantsEntity) : []
+) as ConstantDeclaration[];
+const resolveLink = createDocsResolveLink(entities);
 
 const content = {
 	title: pkg,
@@ -59,4 +76,7 @@ const content = {
 			))}
 		</ul>
 	</section>
+	{hasConstants && constants.length > 0 && (
+		<ConstantsSection constants={constants} resolveLink={resolveLink} />
+	)}
 </PageLayout>
